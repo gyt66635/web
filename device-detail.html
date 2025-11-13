@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外设详情 - 校园电竞租赁</title>
+<link rel="stylesheet" href="css/style.css"><script defer src="js/main.js"></script>
+</head><body>
+<header class="header">
+  <div class="brand" onclick="go('index.html')">
+    <div class="brand__logo"></div>
+    <div class="brand__title">Campus Esports Rental</div>
+  </div>
+  <nav class="nav">
+    <a href="devices.html">外设租赁</a>
+    <a href="orders.html">我的订单</a>
+    <a href="profile.html">个人中心</a>
+    <a href="login.html">登录</a>
+  </nav>
+  <div class="mobile-nav">
+    <a href="devices.html">外设</a>
+    <a href="orders.html">订单</a>
+    <a href="profile.html">个人</a>
+  </div>
+</header>
+
+<div class="container" style="display:grid;grid-template-columns:1.1fr .9fr;gap:28px;">
+  <div class="hero__img" style="height:420px;"><img src="images/logitech-g502.jpg" alt="mouse"></div>
+  <div><h2>电竞鼠标 G502</h2><p class="small" style="color:var(--muted)">16000 DPI · 可编程按键 · RGB 灯效</p>
+    <p><strong>价格：</strong>￥10/天</p><p><strong>库存：</strong>8</p>
+    <label class="small">选择租期</label><select id="days" class="select"><option value="1">1 天</option><option value="3">3 天</option><option value="7">7 天</option></select>
+    <p style="margin-top:10px;"><strong>合计：</strong><span id="total">￥10</span></p>
+    <div style="display:flex;gap:10px;"><button class="btn" onclick="go('payment.html')">立即租赁</button><button class="btn btn--ghost" onclick="go('devices.html')">返回列表</button></div>
+  </div>
+</div>
+<script>
+document.getElementById('days').addEventListener('change', function(){var p=10;var d=parseInt(this.value,10);document.getElementById('total').innerText='￥'+(p*d);});
+</script>
+<footer>© 2025 校园电竞外设租赁系统 · 视觉参考 Logitech 风格</footer></body></html>

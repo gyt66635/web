@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>注册 - 校园电竞租赁</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="brand" onclick="go('index.html')">
+    <div class="brand__logo"></div>
+    <div class="brand__title">Campus Esports Rental</div>
+  </div>
+
+  <nav class="nav">
+    <a href="devices.html">外设租赁</a>
+    <a href="orders.html">我的订单</a>
+    <a href="profile.html">个人中心</a>
+    <a href="login.html">登录</a>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="devices.html">外设</a>
+    <a href="orders.html">订单</a>
+    <a href="profile.html">个人</a>
+  </div>
+</header>
+
+<div class="container" style="max-width:520px;">
+  <h2>用户注册</h2>
+  <div style="background:var(--card);border:1px solid var(--border);padding:22px;border-radius:14px;">
+    <label class="small">邮箱</label>
+    <input id="reg-email" class="input" placeholder="邮箱" />
+
+    <label class="small" style="margin-top:12px;display:block;">学号</label>
+    <input id="reg-stu" class="input" placeholder="学号" />
+
+    <label class="small" style="margin-top:12px;display:block;">密码</label>
+    <input id="reg-pwd" class="input" type="password" placeholder="密码" />
+
+    <!-- 注意：已经去掉 onclick，改用下面的 JS 处理 -->
+    <button id="reg-btn" class="btn" style="width:100%;margin-top:16px;">
+      注册
+    </button>
+  </div>
+</div>
+
+<footer>
+  © 2025 校园电竞外设租赁系统
+</footer>
+
+<!-- 注册逻辑：调用后端 /api/register -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const API_BASE = 'http://localhost:3000';
+
+  const emailInput = document.getElementById('reg-email');
+  const stuInput   = document.getElementById('reg-stu');
+  const pwdInput   = document.getElementById('reg-pwd');
+  const regBtn     = document.getElementById('reg-btn');
+
+  regBtn.addEventListener('click', async function () {
+    const email = emailInput.value.trim();
+    const password = pwdInput.value.trim();
+    const stuId = stuInput.value.trim();   // 先当姓名/备注用
+
+    if (!email || !password) {
+      alert('邮箱和密码不能为空');
+      return;
+    }
+
+    try {
+      const resp = await fetch(API_BASE + '/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email,
+          password,
+          // 简单处理：把学号塞到 name 字段里保存
+          name: stuId
+        })
+      });
+
+      const data = await resp.json();
+
+      if (data.code === 0) {
+        alert('注册成功，去登录页面试试吧');
+        // 跳转到登录页面
+        window.location.href = 'login.html';
+      } else {
+        alert('注册失败：' + (data.msg || '未知错误'));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('请求失败，请检查后端是否在运行');
+    }
+  });
+});
+</script>
+</body>
+</html>

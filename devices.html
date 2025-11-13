@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外设租赁 - 校园电竞租赁</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 先加载 main，再加载数据 products.js，再加载逻辑 devices.js -->
+  <script defer src="js/main.js"></script>
+  <script defer src="js/products.js"></script>
+  <script defer src="js/devices.js"></script>
+  <style>
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tab {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #10131a;
+      color: #cfd6de;
+      cursor: pointer;
+      opacity: .9;
+    }
+    .tab:hover {
+      opacity: 1;
+      border-color: #2b3447;
+    }
+    .tab.active {
+      background: linear-gradient(135deg,var(--brand),var(--brand-2));
+      color: #00111a;
+      border-color: transparent;
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width:900px){
+      .filter-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="brand" onclick="go('index.html')">
+    <div class="brand__logo"></div>
+    <div class="brand__title">Campus Esports Rental</div>
+  </div>
+  <nav class="nav">
+    <a href="devices.html" class="nav__link--active">外设租赁</a>
+    <a href="orders.html">我的订单</a>
+    <a href="profile.html">个人中心</a>
+    <a href="login.html">登录</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>外设租赁</h2>
+
+  <!-- 分类标签 -->
+  <div class="tabs">
+    <div class="tab" id="tab-all" data-cat="">全部</div>
+    <div class="tab" data-cat="mouse">鼠标</div>
+    <div class="tab" data-cat="keyboard">键盘</div>
+    <div class="tab" data-cat="headset">耳机</div>
+    <div class="tab" data-cat="mousepad">鼠标垫</div>
+  </div>
+
+  <!-- 通用筛选 -->
+  <div class="filter-row">
+    <input class="input" id="q" placeholder="搜索名称（如：G502 / Kraken）">
+    <select class="select" id="brand">
+      <option value="">全部品牌</option>
+      <option>Logitech</option>
+      <option>Razer</option>
+      <option>HyperX</option>
+      <option>ZOWIE GEAR</option>
+      <option>ROG</option>
+    </select>
+    <select class="select" id="sort">
+      <option value="">默认排序</option>
+      <option value="price">价格（低→高）</option>
+      <option value="hot">热度（高→低）</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:8px;">
+      <input type="checkbox" id="onlyStock"> 仅显示有库存
+    </label>
+
+    <div style="grid-column: 1 / -1; display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <span class="small" style="color:var(--muted);">价格区间</span>
+      <input type="range" id="priceMin" min="0" max="30" value="0" step="1">
+      <input type="range" id="priceMax" min="0" max="30" value="30" step="1">
+      <span id="priceShow" class="small" style="min-width:100px;display:inline-block;color:var(--muted);">
+        ￥0 - ￥30
+      </span>
+      <span class="small" style="margin-left:auto;color:var(--muted);">
+        共 <span id="count">0</span> 件
+      </span>
+    </div>
+  </div>
+  <!-- 商品列表 -->
+  <div class="grid" id="products"></div>
+</div>
+
+<footer>© 2025 校园电竞外设租赁系统</footer>
+</body>
+</html>

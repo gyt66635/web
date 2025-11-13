@@ -1,0 +1,24 @@
+### 测试后端是否在线
+GET http://localhost:3000/api/hello
+
+### 测试注册接口
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{
+  "email": "stu1@school.edu",
+  "password": "123456",
+  "name": "学生1号"
+}
+
+### 测试登录接口
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+  "email": "stu1@school.edu",
+  "password": "123456"
+}
+
+### 测试设备列表
+GET http://localhost:3000/api/devices

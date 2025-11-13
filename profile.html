@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人中心 - 校园电竞租赁</title>
+<link rel="stylesheet" href="css/style.css"><script defer src="js/main.js"></script>
+</head><body>
+<header class="header">
+  <div class="brand" onclick="go('index.html')">
+    <div class="brand__logo"></div>
+    <div class="brand__title">Campus Esports Rental</div>
+  </div>
+  <nav class="nav">
+    <a href="devices.html">外设租赁</a>
+    <a href="orders.html">我的订单</a>
+    <a href="profile.html">个人中心</a>
+    <a href="login.html">登录</a>
+  </nav>
+  <div class="mobile-nav">
+    <a href="devices.html">外设</a>
+    <a href="orders.html">订单</a>
+    <a href="profile.html">个人</a>
+  </div>
+</header>
+
+<div class="container">
+  <h2>个人中心</h2>
+  <div style="display:grid;grid-template-columns:320px 1fr;gap:24px;">
+    <div style="background:var(--card);border:1px solid var(--border);padding:18px;border-radius:14px;">
+      <h3>张三</h3><p class="small">学号：20250001</p><p class="small">信用积分：95</p><button class="btn" style="width:100%;">编辑资料</button>
+    </div>
+    <div>
+      <h3>历史订单</h3>
+      <table class="table">
+        <thead><tr><th>设备</th><th>租期</th><th>价格</th><th>评分</th></tr></thead>
+        <tbody><tr><td>机械键盘 K840</td><td>3 天</td><td>￥45</td><td>5 星</td></tr><tr><td>电竞鼠标 G502</td><td>1 天</td><td>￥10</td><td>4 星</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<footer>© 2025 校园电竞外设租赁系统 </footer></body></html>
